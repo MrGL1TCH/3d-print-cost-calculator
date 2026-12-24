@@ -24,26 +24,71 @@ Aplicación de escritorio en Python para calcular cuánto cuesta una impresión 
 |---|---|
 | ![Tema Ender-3 V3 SE](docs/capturas/cotizar_ender.png) | ![Historial](docs/capturas/historial.png) |
 
-## Cómo ejecutarla
+## Descargar
+
+Necesitas Windows de 64 bits. No hace falta instalar nada, ni siquiera Python.
+
+1. Entra en [Releases](https://github.com/MrGL1TCH/3d-print-cost-calculator/releases/latest) y descarga `Calculadora3D.exe`.
+2. Guárdalo en una carpeta propia, por ejemplo `Documentos\Calculadora3D`, o en una memoria USB. Evita «Archivos de programa»: la app guarda tus datos junto al `.exe` y ahí no podría escribir.
+3. Ábrelo con doble clic.
+
+Como el programa no está firmado, Windows puede mostrar «Windows protegió su PC». Si lo descargaste de este repositorio, pulsa **Más información → Ejecutar de todas formas**.
+
+## Cómo usarla
+
+### Antes de tu primera cotización
+
+En **Ajustes**, llena lo que se repite en todas tus impresiones:
+
+1. **Electricidad:** consumo de la impresora en watts y precio por kWh, que viene en tu recibo de luz. La app calcula el costo por hora.
+2. **Tarifas predeterminadas:** tu trabajo por hora, desgaste de la impresora, reserva para impresiones fallidas y ganancia.
+3. **Moneda y unidades:** cambiar la moneda solo cambia el símbolo, no convierte importes.
+
+Los cambios se guardan solos y se aplican a las cotizaciones nuevas.
+
+### Hacer una cotización
+
+1. En **Cotizar**, escribe el nombre del modelo, la cantidad de piezas y el tiempo de impresión **por pieza**. Puedes escribir `2.5`, `2:30` o `2h 30m`.
+2. Escribe el peso por pieza, con soportes, y el costo del filamento por kilo. El tiempo y el peso los da tu laminador (Creality Print, Cura, OrcaSlicer…).
+3. Revisa el trabajo manual, los costos extra y la ganancia. El precio se actualiza mientras escribes.
+4. Pulsa **Guardar** para conservarla en el historial.
+5. Pulsa **Exportar** para crear un PDF, PNG o CSV. La versión para el cliente no muestra tus costos ni tu ganancia.
+
+¿Necesitas indicar el tipo de filamento, el desgaste, la reserva o notas? Cambia a **Avanzado**, arriba a la derecha.
+
+### Reutilizar tu trabajo
+
+- **Perfiles:** en modo avanzado, elige **Guardar como perfil** para conservar una combinación de filamento y tarifas.
+- **Historial:** busca una cotización y elige **Abrir para editar** o **Usar como plantilla**.
+
+### Pasar tus datos a otra PC
+
+Cierra la app y copia el `.exe` junto con la carpeta `datos_usuario`, donde están tus tarifas, perfiles e historial. Copia también `cotizaciones` si quieres llevarte los archivos exportados que guardaste ahí.
+
+Para actualizar la app, ciérrala y reemplaza solo el `.exe`; tus datos se quedan en su carpeta. Si vienes de la versión 1, pon el `.exe` nuevo junto a tus archivos de datos: los copia sin modificar los originales.
+
+## Ejecutarla desde el código
 
 Requiere Windows y Python 3.10 o posterior. Se ha probado con Python 3.14 en Windows 11.
 
+Descarga el código con **Code → Download ZIP**, o clónalo con Git:
+
 ```powershell
+git clone https://github.com/MrGL1TCH/3d-print-cost-calculator.git
+cd 3d-print-cost-calculator
 py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python main.py
 ```
 
-## Crear el .exe
+### Crear el .exe
 
 ```powershell
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\pyinstaller Calculadora3D.spec
 ```
 
-El resultado queda en `dist/Calculadora3D.exe`. Es portable: no necesita instalación ni Python en la otra PC con Windows de 64 bits. Al abrirlo crea junto a él las carpetas `datos_usuario` y `cotizaciones`, así que conviene ponerlo en una carpeta propia donde se pueda escribir, no en «Archivos de programa».
-
-Para llevarte tus tarifas, perfiles e historial a otra PC, copia también la carpeta `datos_usuario`. Si la app encuentra a su lado los datos de la versión 1, los copia sin modificar los originales.
+El resultado queda en `dist/Calculadora3D.exe`.
 
 ## Atajos de teclado
 
