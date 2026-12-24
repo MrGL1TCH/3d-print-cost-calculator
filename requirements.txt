@@ -1,0 +1,6 @@
+# Interfaz moderna sobre Tkinter (temas claro y oscuro, esquinas redondeadas)
+customtkinter==6.0.0
+# Iconos y exportación a PNG
+pillow==13.0.0
+# Exportación a PDF
+reportlab==5.1.0

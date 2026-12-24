@@ -1,0 +1,32 @@
+# --- Datos personales: tarifas, historial, perfiles, respaldos y cotizaciones ---
+/datos_usuario/
+/cotizaciones/
+
+# --- Versiones anteriores y copias de seguridad ---
+/legacy/
+/_backup/
+/backup*/
+
+# --- Documentos internos de trabajo ---
+/docs/ANALISIS_PROYECTO.md
+/AUDITORIA_LABELS.md
+/RENDIMIENTO.md
+
+# --- Entorno de Python y archivos generados ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/build/
+/dist/
+*.exe
+*.log
+*.tmp
+
+# --- Editor, sistema y secretos ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.env
